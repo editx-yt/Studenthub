@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Hub - +2 CBSE/SCERT</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298, #4b6cb7);
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes gradientMove {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 15px 20px;
+    }
+
+    header h1 { margin: 0; font-size: 2.5em; }
+    header p { margin: 8px 0 0; opacity: 0.9; }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      width: 90%;
+      max-width: 1200px;
+      padding-bottom: 50px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(15px);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      transition: 0.3s ease;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      text-align: center;
+      font-size: 1.4em;
+      margin-bottom: 15px;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      margin: 5px 0;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+
+    button {
+      background: #ffd700;
+      color: #333;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffcc00;
+      transform: scale(1.05);
+    }
+
+    .notes-area { height: 120px; resize: none; }
+
+    .quote {
+      font-style: italic;
+      text-align: center;
+      margin: 15px 0;
+      min-height: 40px;
+    }
+
+    .formula {
+      background: rgba(0,0,0,0.2);
+      padding: 8px;
+      border-radius: 5px;
+      margin: 5px 0;
+      font-size: 0.9em;
+      text-align: center;
+    }
+
+    .calc-grid {
+      display:grid;
+      grid-template-columns: repeat(5,1fr);
+      gap:5px;
+      margin-top:10px;
+    }
+
+    ul { padding-left: 20px; }
+    li { margin: 8px 0; }
+
+    a { color: #ffeb3b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      opacity: 0.8;
+      margin-top: auto;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.8em; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 +2 Student Hub</h1>
+  <p>CBSE / SCERT Study Tools & Quick Resources</p>
+</header>
+
+<div class="container">
+  <!-- Scientific Calculator -->
+  <div class="card">
+    <h2>🧮 Scientific Calculator</h2>
+    <input type="text" id="calcDisplay" placeholder="0" readonly>
+    <div class="calc-grid">
+      <button onclick="appendCalc('(')">(</button>
+      <button onclick="appendCalc(')')">)</button>
+      <button onclick="appendCalc('**')">xʸ</button>
+      <button onclick="appendCalc('Math.sqrt(')">√</button>
+      <button onclick="clearCalc()" style="background:#ff6b6b;color:white;">C</button>
+
+      <button onclick="appendCalc('7')">7</button>
+      <button onclick="appendCalc('8')">8</button>
+      <button onclick="appendCalc('9')">9</button>
+      <button onclick="appendCalc('/')">÷</button>
+      <button onclick="appendCalc('Math.sin(')">sin</button>
+
+      <button onclick="appendCalc('4')">4</button>
+      <button onclick="appendCalc('5')">5</button>
+      <button onclick="appendCalc('6')">6</button>
+      <button onclick="appendCalc('*')">×</button>
+      <button onclick="appendCalc('Math.cos(')">cos</button>
+
+      <button onclick="appendCalc('1')">1</button>
+      <button onclick="appendCalc('2')">2</button>
+      <button onclick="appendCalc('3')">3</button>
+      <button onclick="appendCalc('-')">-</button>
+      <button onclick="appendCalc('Math.tan(')">tan</button>
+
+      <button onclick="appendCalc('0')">0</button>
+      <button onclick="appendCalc('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="appendCalc('+')">+</button>
+      <button onclick="appendCalc('Math.log(')">ln</button>
+
+      <button onclick="appendCalc('Math.PI')">π</button>
+      <button onclick="appendCalc('Math.E')">e</button>
+      <button onclick="appendCalc('Math.log10(')">log</button>
+      <button onclick="appendCalc('!')">x!</button>
+      <button onclick="backspace()" style="background:#ffb84d;">⌫</button>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div class="card">
+    <h2>📝 Notes</h2>
+    <textarea id="notes" class="notes-area" placeholder="Write your notes here..."></textarea>
+    <button onclick="saveNotes()">Save Notes</button>
+    <button onclick="loadNotes()" style="margin-top:5px;">Load Notes</button>
+  </div>
+
+  <!-- Quick Formulas -->
+  <div class="card">
+    <h2>📐 Quick Formulas</h2>
+    <div class="formula">Physics: v = u + at</div>
+    <div class="formula">Physics: F = ma</div>
+    <div class="formula">Chemistry: PV = nRT</div>
+    <div class="formula">Math: a² - b² = (a+b)(a-b)</div>
+    <div class="formula">Math: sin²θ + cos²θ = 1</div>
+  </div>
+
+  <!-- Motivation -->
+  <div class="card">
+    <h2>💡 Motivation</h2>
+    <p class="quote" id="quoteDisplay">Click below for a motivational quote!</p>
+    <button onclick="newQuote()">Get Quote</button>
+  </div>
+
+  <!-- Quick Links -->
+  <div class="card">
+    <h2>🔗 Quick Links</h2>
+    <ul>
+      <li><a href="https://ncert.nic.in/textbook.php" target="_blank">📖 NCERT Textbooks</a></li>
+      <li><a href="https://diksha.gov.in/" target="_blank">🎓 DIKSHA E-Learning</a></li>
+      <li><a href="https://www.cbseacademic.nic.in/" target="_blank">🏫 CBSE Academic</a></li>
+      <li><a href="https://scert.kerala.gov.in/" target="_blank">📚 SCERT Kerala</a></li>
+      <li><a href="https://www.hsslive.in/" target="_blank">🌐 HSS Live</a></li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  Created by <strong>EDITX</strong> | © 2025 Student Hub
+</footer>
+
+<script>
+  /* ---------- Scientific Calculator ---------- */
+  function appendCalc(val){
+    const display = document.getElementById('calcDisplay');
+    display.value += val;
+  }
+
+  function calculate(){
+    const display = document.getElementById('calcDisplay');
+    let expression = display.value;
+    
+    // Factorial handling
+    expression = expression.replace(/(\d+)!/g, (_, n) => factorial(parseInt(n)));
+
+    try{ display.value = eval(expression) || ""; }
+    catch{ display.value = "Error"; }
+  }
+
+  function clearCalc(){ document.getElementById('calcDisplay').value = ""; }
+  function backspace(){
+    const display = document.getElementById('calcDisplay');
+    display.value = display.value.slice(0, -1);
+  }
+
+  function factorial(n){
+    if(n<0) return NaN;
+    if(n===0 || n===1) return 1;
+    return n*factorial(n-1);
+  }
+
+  /* ---------- Notes ---------- */
+  function saveNotes(){
+    localStorage.setItem('studentHubNotes', document.getElementById('notes').value);
+    alert('Notes Saved!');
+  }
+  function loadNotes(){
+    document.getElementById('notes').value = localStorage.getItem('studentHubNotes') || "";
+  }
+  loadNotes();
+
+  /* ---------- Quotes ---------- */
+  const quotes=[
+    "The future depends on what you do today. – Mahatma Gandhi",
+    "Don’t let what you cannot do interfere with what you can do. – John Wooden",
+    "It always seems impossible until it’s done. – Nelson Mandela",
+    "Push yourself, because no one else is going to do it for you.",
+    "The expert in anything was once a beginner.",
+    "Small steps every day lead to big achievements."
+  ];
+  function newQuote(){
+    const random = Math.floor(Math.random()*quotes.length);
+    document.getElementById('quoteDisplay').textContent = quotes[random];
+  }
+</script>
+
+</body>
+</html>
